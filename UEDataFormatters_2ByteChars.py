@@ -768,8 +768,9 @@ def __lldb_init_module(debugger,dict):
     debugger.HandleCommand('type summary add -F UEDataFormatters_2ByteChars.UEUObjectBaseSummaryProvider UObjectBase')
     debugger.HandleCommand("type category enable UEDataFormatters")
 
-    # Wildcard for all UObjects
+    # Wildcard for all UObjects (U-prefixed) and Actors (A-prefixed)
     debugger.HandleCommand('type summary add -F UEDataFormatters_2ByteChars.UEUObjectBaseSummaryProvider -e -x "^U[A-Z].*" -w UEDataFormatters')
+    debugger.HandleCommand('type summary add -F UEDataFormatters_2ByteChars.UEUObjectBaseSummaryProvider -e -x "^A[A-Z].*" -w UEDataFormatters')
     #FVector and FRotator
     debugger.HandleCommand('type summary add FVector -F UEDataFormatters_2ByteChars.UEVectorSummaryProvider')
     debugger.HandleCommand('type summary add FRotator -F UEDataFormatters_2ByteChars.UERotatorSummaryProvider')
